@@ -74,7 +74,7 @@ eq(defs.satan.atlas,'jokers','Satan retains the common base atlas')
 eq(defs.satan.pos.x,0); eq(defs.satan.pos.y,1)
 eq(defs.three_one_five.rarity,3); eq(defs.three_one_five.cost,8)
 eq(defs.three_one_five.blueprint_compat,true)
-for i,id in ipairs({'kamiya','shinonome','aslan','makio','saki','satan','cake_set','chocolate_spacial','plain_cakeroll','three_one_five','embossing','sunsun','goldpeople','amehiko','sora','koron','hazama','moonnight'}) do
+for i,id in ipairs({'kamiya','shinonome','aslan','makio','saki','satan','cake_set','chocolate_spacial','plain_cakeroll','three_one_five','embossing','sunsun','goldpeople','amehiko','sora','koron','moonnight'}) do
     eq(defs[id].pos.x,(i-1)%5,'registration column')
     eq(defs[id].pos.y,math.floor((i-1)/5),'registration row')
 end
@@ -105,12 +105,14 @@ local function calc(id,card,ctx)
     if card.debuff then return end -- engine dispatch guard
     return defs[id]:calculate(card,ctx)
 end
-eq(defs.hazama.rarity,3); eq(defs.hazama.cost,8); eq(defs.hazama.blueprint_compat,true)
-local hazama=joker('hazama')
+eq(defs.hazama,nil,'Hazama is suspended pending the full S.E.M lineup')
+eq(cp.config.hazama.rarity,3); eq(cp.config.hazama.cost,8)
+-- Keep the rank-scoring tests while Hazama is out of the playable lineup.
+local hazama=assert(loadfile(ROOT..'/jokers/hazama.lua'))()(cp)
 local function hazama_score(hand, extra)
     local context={joker_main=true,full_hand=hand}
     for k,v in pairs(extra or {}) do context[k]=v end
-    return calc('hazama',hazama,context)
+    return hazama:calculate(nil,context)
 end
 local king,queen,ten=play(13),play(12),play(10)
 king.base={nominal=10}; queen.base={nominal=10}

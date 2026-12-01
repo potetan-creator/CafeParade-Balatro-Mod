@@ -212,19 +212,6 @@
       "role": "seal_chips"
     },
     {
-      "id": "hazama",
-      "display_name_ja": "硲道夫",
-      "name_short": "HAZAMA",
-      "color_hex": "#B58ACE",
-      "rarity": "Rare",
-      "cost": 8,
-      "atlas_pos": {
-        "x": 1,
-        "y": 3
-      },
-      "role": "rank_total_xmult"
-    },
-    {
       "id": "moonnight",
       "display_name_ja": "MOON NIGHTのせいにして",
       "name_short": "MOON NIGHT",
@@ -232,10 +219,21 @@
       "rarity": "Uncommon",
       "cost": 6,
       "atlas_pos": {
-        "x": 2,
+        "x": 1,
         "y": 3
       },
       "role": "suit_xmult_growth"
+    }
+  ],
+  "inactive_jokers": [
+    {
+      "id": "hazama",
+      "display_name_ja": "硲道夫",
+      "name_short": "HAZAMA",
+      "color_hex": "#B58ACE",
+      "rarity": "Rare",
+      "cost": 8,
+      "role": "rank_total_xmult"
     }
   ],
   "atlas_columns": 5
