@@ -3,7 +3,7 @@
 現行の数値は `Cafetro/config.lua` に集約する。v1.1.0では依頼に基づき神谷とサタンを上方調整。比較資料と判断理由は `BALANCE_NOTES.md` を参照。
 
 ## 共通定義
-- 追加するカードは `kamiya` / `shinonome` / `aslan` / `makio` / `saki` / `satan` / `cake_set` / `chocolate_spacial` / `plain_cakeroll` / `three_one_five` / `embossing` / `sunsun` / `goldpeople` / `amehiko` / `sora` / `koron` / `hazama` の17種。表示名 `Cafetro!`、内部MOD ID `CafeParade`。内部IDの完全形はSteamoddedのprefix規則に従って衝突しないものにする。
+- 追加するカードは `kamiya` / `shinonome` / `aslan` / `makio` / `saki` / `satan` / `cake_set` / `chocolate_spacial` / `plain_cakeroll` / `three_one_five` / `embossing` / `sunsun` / `goldpeople` / `amehiko` / `sora` / `koron` / `hazama` / `moonnight` の18種。表示名 `Cafetro!`、内部MOD ID `CafeParade`。内部IDの完全形はSteamoddedのprefix規則に従って衝突しないものにする。
 - 「Café Paradeメンバー」は **神谷・東雲・アスラン・巻緒・咲の5種のみ**。サタンは6枚目だがメンバー数には数えない。異なるメンバーを数えるときは種類ごとに最大1、同名2枚を所持しても1人。
 - 「所持している」はジョーカー領域に存在する有効（非debuff）のカードを意味する。Blueprint / Brainstormによる能力コピーは所持人数を増やさない。デッキにカードがあってもジョーカー領域になければ対象外。
 - 「得点したカード」はスコア計算に参加したカード。捨て札、得点に不参加の手札、手札に残るスチールカード等は対象外。
@@ -183,3 +183,9 @@ API参照: Steamodded 26.1002.0（`af0fdb1eb2c9e191262c128bc88bbc4da991e12d`）�
 - 日英本文はネガティブ1枚あたりのX0.25・ネガティブ固定・末尾の現在倍率。加工増加量と現在倍率は赤枠で表記し、追加の補足ツールチップは設けない。
 
 参照：Steamodded 26.1002.0（`af0fdb1eb2c9e191262c128bc88bbc4da991e12d`）の `src/card_draw.lua`（edition=20、seal=30、floating_sprite=60、others=90）、`lovely/edition.toml`（加工済みカードの生成時再抽選抑止）、`lovely/center.toml`（set_ability）、原作Card:set_spritesのGlued方式。自動検証は描画呼び出し・レイヤー順・画像を対象とし、実ゲームのGPU描画は未確認。
+
+## MOON NIGHTのせいにして / Blame it on the Moon Night
+
+- アンコモン・$6。アップロードされた正式画像を `art/source/moonnight.png` に配置。
+- プレイした全カードのうち、標準のスート判定でクラブとなるカードが3枚以上ならXMultを適用。得点対象外でも数える。
+- 初期X1.5。所持中に「月」を使用するたび、各個体の `ability.extra.xmult` が0.25増加。Steamoddedの `using_consumeable` で原作のカードキー `c_moon` を照合するため、ネガティブ加工された複製の使用も対象。Blueprint／Brainstormは得点時の倍率をコピーする。

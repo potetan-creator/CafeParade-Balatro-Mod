@@ -12,6 +12,12 @@ return {
       }},
     },
     Joker = {
+      j_cp_moonnight = {name = "Blame it on the Moon Night", text = {
+        "Applies XMult if played hand contains",
+        "{C:attention}#1#{} or more {C:clubs}Clubs{}",
+        "Gains {X:mult,C:white} X#2# {} Mult per {C:tarot}The Moon{} used",
+        "{C:inactive}(Currently {X:mult,C:white} X#3# {C:inactive} Mult)",
+      }},
       j_cp_hazama = {name = "Michio Hazama", text = {
         "{X:mult,C:white} X#1# {} Mult if played",
         "card ranks total {C:attention}#2#{}",

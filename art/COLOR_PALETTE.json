@@ -223,6 +223,19 @@
         "y": 3
       },
       "role": "rank_total_xmult"
+    },
+    {
+      "id": "moonnight",
+      "display_name_ja": "MOON NIGHTのせいにして",
+      "name_short": "MOON NIGHT",
+      "color_hex": "#565EC5",
+      "rarity": "Uncommon",
+      "cost": 6,
+      "atlas_pos": {
+        "x": 2,
+        "y": 3
+      },
+      "role": "suit_xmult_growth"
     }
   ],
   "atlas_columns": 5

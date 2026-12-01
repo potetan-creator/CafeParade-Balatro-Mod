@@ -28,6 +28,7 @@ SMODS = {current_mod={}, Suit={obj_buffer={'Hearts','Diamonds','Clubs','Spades'}
     pseudorandom_probability=function() return true end,
     add_card=function() table.insert(G.consumeables.cards,{}) end}
 local localization = dofile(ROOT .. '/localization/ja.lua').misc
+localization.v_dictionary.a_xmult = 'X#1#'
 function HEX(value) return value end
 SMODS.Seal = function() end
 function localize(key)
@@ -73,7 +74,7 @@ eq(defs.satan.atlas,'jokers','Satan retains the common base atlas')
 eq(defs.satan.pos.x,0); eq(defs.satan.pos.y,1)
 eq(defs.three_one_five.rarity,3); eq(defs.three_one_five.cost,8)
 eq(defs.three_one_five.blueprint_compat,true)
-for i,id in ipairs({'kamiya','shinonome','aslan','makio','saki','satan','cake_set','chocolate_spacial','plain_cakeroll','three_one_five','embossing','sunsun','goldpeople','amehiko','sora','koron','hazama'}) do
+for i,id in ipairs({'kamiya','shinonome','aslan','makio','saki','satan','cake_set','chocolate_spacial','plain_cakeroll','three_one_five','embossing','sunsun','goldpeople','amehiko','sora','koron','hazama','moonnight'}) do
     eq(defs[id].pos.x,(i-1)%5,'registration column')
     eq(defs[id].pos.y,math.floor((i-1)/5),'registration row')
 end
@@ -144,6 +145,66 @@ eq(hazama_score({custom_rank,ten,play(10)}).xmult,2,'numeric custom rank uses ra
 SMODS.Ranks.mod_fifteen.shorthand='Crown'
 eq(hazama_score({king,queen,ten,custom_rank}),nil,'custom rank with no numeric value is not treated as zero')
 SMODS.Ranks=nil
+
+eq(defs.moonnight.rarity,2); eq(defs.moonnight.cost,6); eq(defs.moonnight.blueprint_compat,true)
+do
+    local moonnight=joker('moonnight')
+    local club=play(6,{'Clubs'})
+    local second=play(7,{'Clubs'})
+    local third=play(8,{'Clubs'})
+    local heart=play(14,{'Hearts'})
+    local full_hand={club,heart,second,third}
+    local score={joker_main=true,full_hand=full_hand,scoring_hand={heart}}
+    local two_clubs={joker_main=true,full_hand={club,heart,second},scoring_hand={heart}}
+    local function evaluate(context, card)
+        return calc('moonnight',card or moonnight,context)
+    end
+    eq(evaluate(score).xmult,1.5,'non-scoring Clubs count')
+    eq(evaluate(two_clubs),nil,'two Clubs do not qualify')
+    eq(evaluate({joker_main=true,scoring_hand=full_hand}),nil,'only played cards count')
+    eq(evaluate({individual=true,full_hand=full_hand}),nil,'only Joker scoring applies XMult')
+    local wild=play(9,{'Hearts','Diamonds','Clubs','Spades'},'m_wild')
+    eq(evaluate({joker_main=true,full_hand={club,second,wild}}).xmult,1.5,'native suit checks include a Wild Card once')
+    eq(evaluate({joker_main=true,full_hand={club,wild,heart}}),nil,'one Wild Card only counts once')
+
+    local moon={config={center={key='c_moon'}}}
+    eq(evaluate({buying_card=true,card=moon}),nil,'acquiring a Moon does not grant growth')
+    eq(evaluate({using_consumeable=true}),nil,'ignore a context with no consumable')
+    eq(evaluate({using_consumeable=true,consumeable={config={center={key='c_other_moon',name='The Moon'}}}}),nil)
+    local loc_vars=defs.moonnight:loc_vars({},moonnight).vars
+    eq(loc_vars[1],3); eq(loc_vars[2],0.25); eq(loc_vars[3],1.5)
+    local used_moon={using_consumeable=true,consumeable=moon}
+    eq(evaluate(used_moon).message,'X1.75')
+    for _,copy in ipairs({'j_blueprint','j_brainstorm'}) do
+        local blueprint_card={config={center={key=copy}}}
+        eq(evaluate({using_consumeable=true,consumeable=moon,blueprint=1,blueprint_card=blueprint_card}),nil)
+        local copied=clone(score)
+        copied.blueprint,copied.blueprint_card=1,blueprint_card
+        eq(evaluate(copied).xmult,1.75,copy..' copies scoring')
+    end
+    eq(evaluate({using_consumeable=true,consumeable=moon,retrigger_joker={}}),nil)
+    eq(evaluate(score).xmult,1.75,'copies and retriggers do not grow the original')
+    local perkeo_copy=clone(moon)
+    perkeo_copy.edition={negative=true}
+    evaluate({using_consumeable=true,consumeable=perkeo_copy})
+    eq(evaluate(score).xmult,2,'using a Negative Moon copy counts')
+    evaluate(used_moon)
+    eq(evaluate(score).xmult,2.25,'each actual Moon use counts')
+    eq(evaluate(two_clubs),nil,'the threshold still applies after growth')
+
+    local saved_ability=clone(moonnight.ability)
+    local restored=joker('moonnight')
+    eq(evaluate(score,restored).xmult,1.5,'a newly acquired Joker starts at base')
+    restored.ability=saved_ability
+    G.GAME.round=G.GAME.round+1
+    eq(evaluate(score,restored).xmult,2.25,'the saved ability retains growth in the next round')
+    eq(defs.moonnight:loc_vars({},restored).vars[3],2.25,'the tooltip reads the restored value')
+    evaluate(used_moon,restored)
+    eq(evaluate(score,restored).xmult,2.5,'the restored Joker can continue growing')
+    eq(evaluate(score).xmult,2.25,'each physical Joker grows independently')
+    G.GAME.round=G.GAME.round-1
+end
+
 -- Koron uses the standard Card:get_seal result for each scoring pass.
 eq(defs.koron.rarity,2); eq(defs.koron.cost,6); eq(defs.koron.blueprint_compat,true)
 local koron=joker('koron')
@@ -698,7 +759,7 @@ for _,lang in ipairs({'ja','en-us'}) do
         end
         count=count+1
     end
-    for id,variable in pairs({shinonome=3,satan=5}) do
+    for id,variable in pairs({shinonome=3,satan=5,moonnight=3}) do
         local lines=loc.descriptions.Joker['j_cp_'..id].text
         local last=lines[#lines]
         eq(last:find('{C:inactive}',1,true)~=nil,true,'current value is an inactive final row')
@@ -710,6 +771,11 @@ for _,lang in ipairs({'ja','en-us'}) do
     end
     local sh_text=table.concat(loc.descriptions.Joker.j_cp_shinonome.text,' ')
     eq(sh_text:match('{X:mult,C:white}%s*X#2#%s*{}')~=nil,true,'growth uses a red XMult box')
+    local moon_entry=loc.descriptions.Joker.j_cp_moonnight
+    eq(moon_entry.name,lang=='ja' and 'MOON NIGHTのせいにして' or 'Blame it on the Moon Night')
+    local moon_text=table.concat(moon_entry.text,' ')
+    eq(moon_text:match('{X:mult,C:white}%s*X#2#%s*{}')~=nil,true,'Moon growth uses a red XMult box')
+    eq(moon_text:find(lang=='ja' and '{C:tarot}月{}' or '{C:tarot}The Moon{}',1,true)~=nil,true)
     local satan_text=table.concat(loc.descriptions.Joker.j_cp_satan.text,' ')
     for _,variable in ipairs({3,4}) do
         eq(satan_text:match('{X:mult,C:white}%s*X#'..variable..'#%s*{}')~=nil,true)

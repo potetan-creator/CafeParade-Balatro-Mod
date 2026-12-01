@@ -13,6 +13,12 @@ return {
       }},
     },
     Joker = {
+      j_cp_moonnight = {name = "MOON NIGHTのせいにして", text = {
+        "プレイしたカードに{C:clubs}クラブ{}が",
+        "{C:attention}#1#枚{}以上あれば倍率発動",
+        "「{C:tarot}月{}」を使うたび倍率{X:mult,C:white}X#2#{}増加",
+        "{C:inactive}（現在 倍率{X:mult,C:white}X#3#{C:inactive}）",
+      }},
       j_cp_hazama = {name = "硲道夫", text = {
         "プレイしたカードのランク合計が",
         "{C:attention}#2#{}なら倍率{X:mult,C:white}X#1#{}",
