@@ -64,7 +64,7 @@ python tools/build_atlas.py --filter lanczos
 
 シール原稿は `art/source/chun_chun.png`。71×95の透過キャンバス全体を維持し、`cafeparade_chun_chun.png` を1x／2xに生成します。想楽の原稿は `art/source/sora.png` です。
 
-古論クリスの仮画像は `art/source/koron.png`。この原稿を差し替えて `tools/build_atlas.py` を実行すると、同じアトラス座標に新しい画像が入ります。
+古論クリスの正式画像は `art/source/koron.png`。アップロードされた `koron_joker.png` と同一で、座標 `(0, 3)` に配置します。
 
 硲道夫の仮画像は `art/source/hazama.png`。原稿を差し替えてアトラスを再生成すると、座標 `(1, 3)` に反映されます。
 
