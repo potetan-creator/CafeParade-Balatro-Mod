@@ -74,7 +74,7 @@ eq(defs.satan.atlas,'jokers','Satan retains the common base atlas')
 eq(defs.satan.pos.x,0); eq(defs.satan.pos.y,1)
 eq(defs.three_one_five.rarity,3); eq(defs.three_one_five.cost,8)
 eq(defs.three_one_five.blueprint_compat,true)
-for i,id in ipairs({'kamiya','shinonome','aslan','makio','saki','satan','cake_set','chocolate_spacial','plain_cakeroll','three_one_five','embossing','sunsun','goldpeople','amehiko','sora','koron','moonnight'}) do
+for i,id in ipairs({'kamiya','shinonome','aslan','makio','saki','satan','cake_set','chocolate_spacial','plain_cakeroll','three_one_five','embossing','sunsun','goldpeople','amehiko','sora','koron','moonnight','ringorou'}) do
     eq(defs[id].pos.x,(i-1)%5,'registration column')
     eq(defs[id].pos.y,math.floor((i-1)/5),'registration row')
 end
@@ -240,6 +240,41 @@ eq(calc('koron',koron,seal_context),nil,'debuffed Joker')
 koron.debuff=nil
 sealed.seal=nil; sealed.enhanced='m_glass'; sealed.edition={negative=true}
 eq(calc('koron',koron,seal_context),nil,'an enhancement or edition alone does not count')
+
+eq(defs.ringorou.rarity,1); eq(defs.ringorou.cost,3); eq(defs.ringorou.blueprint_compat,true)
+do
+    local ringorou=joker('ringorou')
+    local function score(played, context)
+        context=context or {individual=true,cardarea=G.play}
+        context.other_card=played
+        return calc('ringorou',ringorou,context)
+    end
+    local heart=play(5,{'Hearts'})
+    local diamond=play(6,{'Diamonds'})
+    eq(score(heart).chips,15)
+    eq(score(diamond).chips,15)
+    eq(score(play(6,{'Clubs'})),nil)
+    eq(score(play(6,{'Spades'})),nil)
+    eq(score(play(6,{},'m_stone')),nil,'no suit does not qualify')
+    local wild=play(7,{'Hearts','Diamonds','Clubs','Spades'},'m_wild')
+    eq(score(wild).chips,15,'a Wild Card counts once')
+    local changed=play(8,{'Clubs'})
+    changed.base={suit='Clubs'}
+    changed.suits={'Diamonds'}
+    eq(score(changed).chips,15,'use the current suit exposed by Card:is_suit')
+    eq(score(heart,{individual=true,cardarea='unscored'}),nil)
+    eq(score(heart,{individual=true,cardarea=G.hand}),nil)
+    eq(score(heart,{repetition=true,cardarea=G.play}),nil)
+    diamond.seal='Red'
+    local total=score(diamond).chips
+    diamond.repetition_trigger=1
+    eq(total+score(diamond).chips,30,'original score plus one Red Seal retrigger')
+    for _,copy in ipairs({'j_blueprint','j_brainstorm'}) do
+        eq(score(wild,{individual=true,cardarea=G.play,blueprint=1,
+            blueprint_card={config={center={key=copy}}}}).chips,15,copy)
+    end
+end
+
 -- Embossing gives +4 on each scored Enhanced-card hit.
 eq(defs.embossing.rarity,1); eq(defs.embossing.cost,4)
 eq(defs.embossing.blueprint_compat,true)
@@ -777,6 +812,9 @@ for _,lang in ipairs({'ja','en-us'}) do
     eq(moon_entry.name,lang=='ja' and 'MOON NIGHTのせいにして' or 'Blame it on the Moon Night')
     local moon_text=table.concat(moon_entry.text,' ')
     eq(moon_text:match('{X:mult,C:white}%s*X#2#%s*{}')~=nil,true,'Moon growth uses a red XMult box')
+    local ringorou_entry=loc.descriptions.Joker.j_cp_ringorou
+    eq(ringorou_entry.name,lang=='ja' and 'りんごろう' or 'Ringorou')
+    eq(ringorou_entry.text[2]:find('{C:chips}+#1#{}',1,true)~=nil,true,'Ringorou uses native Chips color')
     eq(moon_text:find(lang=='ja' and '{C:tarot}月{}' or '{C:tarot}The Moon{}',1,true)~=nil,true)
     local satan_text=table.concat(loc.descriptions.Joker.j_cp_satan.text,' ')
     for _,variable in ipairs({3,4}) do

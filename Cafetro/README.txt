@@ -16,6 +16,8 @@ MOD Creator / Art: Potetan
 
 ### v1.2.0の変更
 
+- りんごろう（コモン・$3）を追加。ハートかダイヤが得点になるたび、チップ+15。
+
 - 「MOON NIGHTのせいにして」（アンコモン）を追加。クラブを3枚以上プレイすると倍率×1.5。
   タロット「月」を使うたび倍率が×0.25増加します。
 
@@ -58,7 +60,7 @@ MOD Creator / Art: Potetan
   見た目を切り替えられる形で再実装しています。
 - **特別なチャレンジ6つ＋動作確認用2つ**
   CafeParadeの5人が活躍する、個性に合わせたお題を収録しています。
-- **新ジョーカー17枚**
+- **新ジョーカー18枚**
   - CafeParadeの5人をモチーフとしたジョーカー：5枚
   - レジェンダリージョーカー「サタン」：1枚
   - メンバーを活かすためのサポートジョーカー：3枚
@@ -66,6 +68,7 @@ MOD Creator / Art: Potetan
   - エンボスジョーカー・スンスン・金人間：各1枚
   - 葛之葉雨彦・北村想楽・古論クリス：各1枚
   - DRAMATIC STARSの楽曲「MOON NIGHTのせいにして」をモチーフとしたジョーカー：1枚
+  - アイドルマスター シンデレラガールズの「りんごろう」をモチーフとしたジョーカー：1枚
 
 ### 制作について
 
@@ -141,6 +144,8 @@ It adds new content inspired by **Café Parade**, an idol unit from
 
 ### Changes in v1.2.0
 
+- Added Ringorou (Common, $3). Each scored Heart or Diamond card gives +15 Chips.
+
 - Added Blame it on the Moon Night (Uncommon). X1.5 Mult if the played hand
   contains at least 3 Clubs. Gains X0.25 Mult per The Moon used.
 
@@ -184,7 +189,7 @@ It adds new content inspired by **Café Parade**, an idol unit from
   the in-game Customize Deck menu so you can switch between card designs.
 - **6 Special Challenges + 2 Test Challenges**
   Challenges designed to let all five members of Café Parade shine.
-- **17 New Jokers**
+- **18 New Jokers**
   - 5 Jokers inspired by the five members of Café Parade
   - 1 Legendary Joker featuring Satan
   - 3 support Jokers designed to complement the members
@@ -192,6 +197,7 @@ It adds new content inspired by **Café Parade**, an idol unit from
   - Embossing Joker, SUNSUN and Goldpeople: 1 each
   - Amehiko Kuzunoha, Sora Kitamura and Koron Chris: 1 each
   - 1 Joker inspired by the DRAMATIC STARS song Blame it on the Moon Night
+  - 1 Joker inspired by Ringorou from THE IDOLM@STER CINDERELLA GIRLS
 
 ### Development Notes
 

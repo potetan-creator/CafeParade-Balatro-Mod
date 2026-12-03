@@ -3,7 +3,7 @@
 現行の数値は `Cafetro/config.lua` に集約する。v1.1.0では依頼に基づき神谷とサタンを上方調整。比較資料と判断理由は `BALANCE_NOTES.md` を参照。
 
 ## 共通定義
-- 追加するカードは `kamiya` / `shinonome` / `aslan` / `makio` / `saki` / `satan` / `cake_set` / `chocolate_spacial` / `plain_cakeroll` / `three_one_five` / `embossing` / `sunsun` / `goldpeople` / `amehiko` / `sora` / `koron` / `moonnight` の17種。表示名 `Cafetro!`、内部MOD ID `CafeParade`。内部IDの完全形はSteamoddedのprefix規則に従って衝突しないものにする。
+- 追加するカードは `kamiya` / `shinonome` / `aslan` / `makio` / `saki` / `satan` / `cake_set` / `chocolate_spacial` / `plain_cakeroll` / `three_one_five` / `embossing` / `sunsun` / `goldpeople` / `amehiko` / `sora` / `koron` / `moonnight` / `ringorou` の18種。表示名 `Cafetro!`、内部MOD ID `CafeParade`。内部IDの完全形はSteamoddedのprefix規則に従って衝突しないものにする。
 - 硲道夫（`hazama`）はS.E.Mの3人が揃うまで登録を休止。再登録時は `Cafetro/main.lua` のカード一覧に戻し、`art/COLOR_PALETTE.json` の `inactive_jokers` から `jokers` に同じ順序で移してアトラス座標を指定する。その後、アトラスを再生成し、登録・配布テストを更新する。
 - 「Café Paradeメンバー」は **神谷・東雲・アスラン・巻緒・咲の5種のみ**。サタンは6枚目だがメンバー数には数えない。異なるメンバーを数えるときは種類ごとに最大1、同名2枚を所持しても1人。
 - 「所持している」はジョーカー領域に存在する有効（非debuff）のカードを意味する。Blueprint / Brainstormによる能力コピーは所持人数を増やさない。デッキにカードがあってもジョーカー領域になければ対象外。
@@ -190,3 +190,8 @@ API参照: Steamodded 26.1002.0（`af0fdb1eb2c9e191262c128bc88bbc4da991e12d`）�
 - アンコモン・$6。アップロードされた正式画像を `art/source/moonnight.png` に配置。
 - プレイした全カードのうち、標準のスート判定でクラブとなるカードが3枚以上ならXMultを適用。得点対象外でも数える。
 - 初期X1.5。所持中に「月」を使用するたび、各個体の `ability.extra.xmult` が0.25増加。Steamoddedの `using_consumeable` で原作のカードキー `c_moon` を照合するため、ネガティブ加工された複製の使用も対象。Blueprint／Brainstormは得点時の倍率をコピーする。
+
+## りんごろう / Ringorou
+
+- コモン・$3。画像は `art/source/ringorou.png`。
+- 得点するハートまたはダイヤは、再発動も含めて得点1回につきチップ+15。標準の `Card:is_suit` で判定し、両スートとして扱われるワイルドカードでも加算は1回。Blueprint／Brainstormに対応。

@@ -13,6 +13,10 @@ return {
       }},
     },
     Joker = {
+      j_cp_ringorou = {name = "りんごろう", text = {
+        "{C:hearts}ハート{}か{C:diamonds}ダイヤ{}が得点になるたび",
+        "チップ{C:chips}+#1#{}",
+      }},
       j_cp_moonnight = {name = "MOON NIGHTのせいにして", text = {
         "プレイしたカードに{C:clubs}クラブ{}が",
         "{C:attention}#1#枚{}以上あれば倍率発動",

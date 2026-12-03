@@ -223,6 +223,19 @@
         "y": 3
       },
       "role": "suit_xmult_growth"
+    },
+    {
+      "id": "ringorou",
+      "display_name_ja": "りんごろう",
+      "name_short": "RINGOROU",
+      "color_hex": "#B63724",
+      "rarity": "Common",
+      "cost": 3,
+      "atlas_pos": {
+        "x": 2,
+        "y": 3
+      },
+      "role": "suit_chips"
     }
   ],
   "inactive_jokers": [

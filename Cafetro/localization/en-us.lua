@@ -12,6 +12,10 @@ return {
       }},
     },
     Joker = {
+      j_cp_ringorou = {name = "Ringorou", text = {
+        "Each scored {C:hearts}Heart{} or {C:diamonds}Diamond{}",
+        "card gives {C:chips}+#1#{} Chips",
+      }},
       j_cp_moonnight = {name = "Blame it on the Moon Night", text = {
         "Applies XMult if played hand contains",
         "{C:attention}#1#{} or more {C:clubs}Clubs{}",

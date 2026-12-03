@@ -36,7 +36,7 @@ assert metadata['name'] == 'Cafetro!'
 assert metadata['id'] == 'CafeParade' and metadata['prefix'] == 'cp'
 assert (ROOT / metadata['main_file']).is_file()
 palette = json.loads((PROJECT / 'art/COLOR_PALETTE.json').read_text(encoding='utf-8'))
-assert len(palette['jokers']) == 17
+assert len(palette['jokers']) == 18
 assert 'hazama' not in {spec['id'] for spec in palette['jokers']}
 assert (PROJECT / 'art/source/hazama.png').is_file()
 columns = palette['atlas_columns']
