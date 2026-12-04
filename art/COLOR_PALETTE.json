@@ -35,7 +35,7 @@
       "name_short": "ASLAN",
       "color_hex": "#6967AB",
       "rarity": "Rare",
-      "cost": 8,
+      "cost": 9,
       "atlas_pos": {
         "x": 2,
         "y": 0
@@ -61,7 +61,7 @@
       "name_short": "SAKI",
       "color_hex": "#EB6EA5",
       "rarity": "Rare",
-      "cost": 8,
+      "cost": 9,
       "atlas_pos": {
         "x": 4,
         "y": 0
@@ -100,7 +100,7 @@
       "name_short": "CHOCOLATE SPACIAL",
       "color_hex": "#B88AA8",
       "rarity": "Rare",
-      "cost": 8,
+      "cost": 7,
       "atlas_pos": {
         "x": 2,
         "y": 1
@@ -126,7 +126,7 @@
       "name_short": "THREE ONE FIVE",
       "color_hex": "#777B85",
       "rarity": "Rare",
-      "cost": 8,
+      "cost": 9,
       "atlas_pos": {
         "x": 4,
         "y": 1
@@ -165,7 +165,7 @@
       "name_short": "GOLDPEOPLE",
       "color_hex": "#F2A335",
       "rarity": "Rare",
-      "cost": 8,
+      "cost": 7,
       "atlas_pos": {
         "x": 2,
         "y": 2
@@ -191,7 +191,7 @@
       "name_short": "SORA",
       "color_hex": "#D4D8E4",
       "rarity": "Uncommon",
-      "cost": 6,
+      "cost": 5,
       "atlas_pos": {
         "x": 4,
         "y": 2
@@ -204,7 +204,7 @@
       "name_short": "KORON",
       "color_hex": "#5187B5",
       "rarity": "Uncommon",
-      "cost": 6,
+      "cost": 5,
       "atlas_pos": {
         "x": 0,
         "y": 3

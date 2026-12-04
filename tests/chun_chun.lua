@@ -135,6 +135,10 @@ assert(protected.seal == 'other_mod_seal' and target.edition.negative and target
 assert(cp.count_negative_equivalent() == 3, 'count the dual card and each physical object once')
 assert(amehiko:calculate(nil, {joker_main = true}).xmult == 1.75)
 assert(score(target, G.play).mult == 5 and score(target, G.play).mult == 5, 'each scoring pass gains Mult')
+local koron = dofile(ROOT..'/jokers/koron.lua')(cp)
+function target:get_seal() return self.seal end
+local koron_context = {individual = true, cardarea = G.play, other_card = target}
+assert(koron:calculate(nil, koron_context).chips == 50, 'Koron scores the Chun-Chun Seal applied by Sora')
 assert(not seal:calculate(target, {repetition = true, cardarea = G.play}))
 assert(not score(target, G.hand))
 target.debuff = true
@@ -148,6 +152,7 @@ assert(copy_card(target, into) == into and not into.seal and into.playing_card =
 assert(copy_card(protected).seal == 'other_mod_seal')
 assert(copy_card(target, nil, 1, 97, true).edition == nil)
 target:set_seal(nil)
+assert(not koron:calculate(nil, koron_context), 'Koron stops scoring after the seal is removed')
 advance()
 assert(not stamp({left, current}))
 assert(not duplicate.seal, 'a cleared seal cannot reclaim the rank and suit this round')

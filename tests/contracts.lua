@@ -54,8 +54,9 @@ dofile(ROOT..'/main.lua')
 eq(challenges.practice,nil,'diagnostic challenge is not registered in production')
 dofile(TEST_ROOT..'/fixtures/practice.lua')
 local cp=SMODS.current_mod.cafeparade
-eq(defs.goldpeople.rarity,3); eq(defs.goldpeople.cost,8)
+eq(defs.goldpeople.rarity,3); eq(defs.goldpeople.cost,7)
 eq(defs.goldpeople.blueprint_compat,false)
+eq(defs.aslan.cost,9); eq(defs.saki.cost,9); eq(defs.sora.cost,5)
 for _,id in ipairs({'cake_set','plain_cakeroll'}) do
     eq(defs[id].pools.Food,true)
     eq(defs[id].eternal_compat,false)
@@ -67,12 +68,12 @@ eq(defs.plain_cakeroll.cost,4)
 eq(defs.plain_cakeroll.pos.x,3); eq(defs.plain_cakeroll.pos.y,1)
 eq(defs.plain_cakeroll.blueprint_compat,true)
 eq(defs.chocolate_spacial.rarity,3)
-eq(defs.chocolate_spacial.cost,8)
+eq(defs.chocolate_spacial.cost,7)
 eq(defs.chocolate_spacial.pos.x,2); eq(defs.chocolate_spacial.pos.y,1)
 eq(defs.chocolate_spacial.blueprint_compat,true)
 eq(defs.satan.atlas,'jokers','Satan retains the common base atlas')
 eq(defs.satan.pos.x,0); eq(defs.satan.pos.y,1)
-eq(defs.three_one_five.rarity,3); eq(defs.three_one_five.cost,8)
+eq(defs.three_one_five.rarity,3); eq(defs.three_one_five.cost,9)
 eq(defs.three_one_five.blueprint_compat,true)
 for i,id in ipairs({'kamiya','shinonome','aslan','makio','saki','satan','cake_set','chocolate_spacial','plain_cakeroll','three_one_five','embossing','sunsun','goldpeople','amehiko','sora','koron','moonnight','ringorou'}) do
     eq(defs[id].pos.x,(i-1)%5,'registration column')
@@ -208,8 +209,9 @@ do
 end
 
 -- Koron uses the standard Card:get_seal result for each scoring pass.
-eq(defs.koron.rarity,2); eq(defs.koron.cost,6); eq(defs.koron.blueprint_compat,true)
+eq(defs.koron.rarity,2); eq(defs.koron.cost,5); eq(defs.koron.blueprint_compat,true)
 local koron=joker('koron')
+eq(defs.koron:loc_vars({},koron).vars[1],50,'the tooltip uses the current chip bonus')
 local sealed=play(6)
 function sealed:get_seal()
     if not self.debuff then return self.seal end
@@ -217,16 +219,16 @@ end
 local seal_context={individual=true,cardarea=G.play,other_card=sealed}
 for _,key in ipairs({'Red','Blue','Gold','Purple',cp.chun_chun_seal,'other_mod_custom'}) do
     sealed.seal=key
-    eq(calc('koron',koron,seal_context).chips,35,key..' gives chips')
+    eq(calc('koron',koron,seal_context).chips,50,key..' gives chips')
     eq(sealed.seal,key,'scoring preserves the seal')
 end
 sealed.seal='Red'
 local red_total=0
 for pass=1,2 do red_total=red_total+calc('koron',koron,seal_context).chips end
-eq(red_total,70,'base score plus Red Seal retrigger')
+eq(red_total,100,'base score plus Red Seal retrigger')
 for _,copy in ipairs({'j_blueprint','j_brainstorm'}) do
     eq(calc('koron',koron,{individual=true,cardarea=G.play,other_card=sealed,
-        blueprint=1,blueprint_card={config={center={key=copy}}}}).chips,35,copy)
+        blueprint=1,blueprint_card={config={center={key=copy}}}}).chips,50,copy)
 end
 eq(calc('koron',koron,{repetition=true,cardarea=G.play,other_card=sealed}),nil,'no chips when asking for retriggers')
 for _,area in ipairs({G.hand,'unscored'}) do

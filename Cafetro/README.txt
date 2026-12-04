@@ -16,12 +16,15 @@ MOD Creator / Art: Potetan
 
 ### v1.2.0の変更
 
+- 基本価格を調整。アスラン・咲・THREE ONE FIVEは$9、想楽・古論クリスは$5、
+  Chocolate Spacial・金人間は$7。
+
 - りんごろう（コモン・$3）を追加。ハートかダイヤが得点になるたび、チップ+15。
 
 - 「MOON NIGHTのせいにして」（アンコモン）を追加。クラブを3枚以上プレイすると倍率×1.5。
   タロット「月」を使うたび倍率が×0.25増加します。
 
-- 古論クリス（アンコモン）を追加。シール付きカードが得点になるたび、チップ+35。
+- 古論クリス（アンコモン）を追加。シール付きカードが得点になるたび、チップ+50。
 
 - 北村想楽とChun-Chunシールを追加。シールの得点時は倍率+5で、雨彦がネガティブ相当として数えます。
 - 「北村想楽：Chun-Chun動作確認」で、想楽・Blueprint・雨彦の連携を試せます。
@@ -34,7 +37,7 @@ MOD Creator / Art: Potetan
 - ケーキセット：ペアを含む役にも対応。ラウンド終了時に1/5の確率で食べられます。
 - ロールケーキ：得点カードがちょうど2枚のとき、各+50チップへ調整。
   ラウンド終了時に1/10の確率で食べられます。
-- 金人間（レア・$8）を追加。
+- 金人間（レア・$7）を追加。
   所持中、道化師パックにコモンジョーカーが出現しなくなります。
 - エンボスジョーカー（コモン・$4）を追加。
   得点する強化カード1枚につき倍率+4。再発動時も加算します。
@@ -144,12 +147,15 @@ It adds new content inspired by **Café Parade**, an idol unit from
 
 ### Changes in v1.2.0
 
+- Updated base prices. Aslan, Saki and THREE ONE FIVE cost $9. Sora and
+  Koron Chris cost $5. Chocolate Spacial and Goldpeople cost $7.
+
 - Added Ringorou (Common, $3). Each scored Heart or Diamond card gives +15 Chips.
 
 - Added Blame it on the Moon Night (Uncommon). X1.5 Mult if the played hand
   contains at least 3 Clubs. Gains X0.25 Mult per The Moon used.
 
-- Added Koron Chris (Uncommon). Each scored card with a Seal gives +35 Chips.
+- Added Koron Chris (Uncommon). Each scored card with a Seal gives +50 Chips.
 
 - Added Sora Kitamura and his Chun-Chun Seal. It gives +5 Mult when scored and counts as Negative for Amehiko.
 - Use the Sora Kitamura: Chun-Chun Test challenge to try Sora, Blueprint, and Amehiko together.
@@ -164,7 +170,7 @@ It adds new content inspired by **Café Parade**, an idol unit from
   to be eaten at the end of each round.
 - Plain cakeroll now gives +50 Chips per card when exactly two cards score,
   with a 1 in 10 chance to be eaten at the end of each round.
-- Added Goldpeople (Rare, $8): Common Jokers no longer appear in Buffoon Packs
+- Added Goldpeople (Rare, $7). Common Jokers no longer appear in Buffoon Packs
   while this Joker is held.
 - Added Embossing Joker (Common, $4): each played Enhanced card gives
   +4 Mult when scored, including retriggers.
