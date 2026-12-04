@@ -13,6 +13,11 @@ return {
       }},
     },
     Joker = {
+      j_cp_papernapkin = {name = "紙ナプキン", text = {
+        "{C:attention}1枚だけ{}ディスカードするたび、",
+        "倍率{C:mult}+#1#{}",
+        "{C:inactive}（現在 倍率{C:mult}+#2#{C:inactive}）",
+      }},
       j_cp_ringorou = {name = "りんごろう", text = {
         "{C:hearts}ハート{}か{C:diamonds}ダイヤ{}が得点になるたび",
         "チップ{C:chips}+#1#{}",

@@ -22,4 +22,5 @@ return {
     hazama = {rarity = 3, cost = 8, rank_total = 35, xmult = 2},
     moonnight = {rarity = 2, cost = 6, initial = 1.5, growth = 0.25, clubs = 3},
     ringorou = {rarity = 1, cost = 3, chips = 15},
+    papernapkin = {rarity = 1, cost = 4, initial = 0, growth = 2},
 }

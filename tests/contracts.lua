@@ -29,6 +29,7 @@ SMODS = {current_mod={}, Suit={obj_buffer={'Hearts','Diamonds','Clubs','Spades'}
     add_card=function() table.insert(G.consumeables.cards,{}) end}
 local localization = dofile(ROOT .. '/localization/ja.lua').misc
 localization.v_dictionary.a_xmult = 'X#1#'
+localization.v_dictionary.a_mult = '倍率 +#1#'
 function HEX(value) return value end
 SMODS.Seal = function() end
 function localize(key)
@@ -75,7 +76,7 @@ eq(defs.satan.atlas,'jokers','Satan retains the common base atlas')
 eq(defs.satan.pos.x,0); eq(defs.satan.pos.y,1)
 eq(defs.three_one_five.rarity,3); eq(defs.three_one_five.cost,9)
 eq(defs.three_one_five.blueprint_compat,true)
-for i,id in ipairs({'kamiya','shinonome','aslan','makio','saki','satan','cake_set','chocolate_spacial','plain_cakeroll','three_one_five','embossing','sunsun','goldpeople','amehiko','sora','koron','moonnight','ringorou'}) do
+for i,id in ipairs({'kamiya','shinonome','aslan','makio','saki','satan','cake_set','chocolate_spacial','plain_cakeroll','three_one_five','embossing','sunsun','goldpeople','amehiko','sora','koron','moonnight','ringorou','papernapkin'}) do
     eq(defs[id].pos.x,(i-1)%5,'registration column')
     eq(defs[id].pos.y,math.floor((i-1)/5),'registration row')
 end
@@ -275,6 +276,35 @@ do
         eq(score(wild,{individual=true,cardarea=G.play,blueprint=1,
             blueprint_card={config={center={key=copy}}}}).chips,15,copy)
     end
+end
+
+eq(defs.papernapkin.rarity,1); eq(defs.papernapkin.cost,4); eq(defs.papernapkin.blueprint_compat,true)
+do
+    local napkin=joker('papernapkin')
+    local discarded=play(4)
+    local single={pre_discard=true,full_hand={discarded}}
+    local score={joker_main=true}
+    local function evaluate(context)
+        return calc('papernapkin',napkin,context)
+    end
+    eq(defs.papernapkin:loc_vars({},napkin).vars[2],0)
+    eq(evaluate(score),nil,'starts at +0 Mult')
+    eq(evaluate({pre_discard=true,full_hand={}}),nil)
+    eq(evaluate({pre_discard=true,full_hand={discarded,play(8)}}),nil,'multiple cards do not grow it')
+    eq(evaluate({pre_discard=true,full_hand=single.full_hand,hook=true}),nil,'blind-forced discard does not grow it')
+    eq(evaluate({pre_discard=true,full_hand=single.full_hand,blueprint=1}),nil)
+    eq(evaluate({pre_discard=true,full_hand=single.full_hand,retrigger_joker=true}),nil)
+    eq(evaluate(single).message,'倍率 +2')
+    eq(evaluate({discard=true,other_card=discarded,full_hand=single.full_hand}),nil,'per-card discard does not grow it again')
+    eq(evaluate(score).mult,2)
+    evaluate({pre_discard=true,full_hand={play(7)}})
+    local restored=joker('papernapkin')
+    restored.ability=clone(napkin.ability)
+    G.GAME.round=G.GAME.round+1
+    eq(calc('papernapkin',restored,score).mult,4,'saved Mult carries over across rounds')
+    eq(defs.papernapkin:loc_vars({},restored).vars[2],4)
+    eq(calc('papernapkin',restored,{joker_main=true,blueprint=1}).mult,4,'copy gets the earned Mult')
+    G.GAME.round=G.GAME.round-1
 end
 
 -- Embossing gives +4 on each scored Enhanced-card hit.

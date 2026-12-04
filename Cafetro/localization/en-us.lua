@@ -12,6 +12,11 @@ return {
       }},
     },
     Joker = {
+      j_cp_papernapkin = {name = "Paper Napkin", text = {
+        "Gains {C:mult}+#1#{} Mult per discard",
+        "of exactly {C:attention}1 card{}",
+        "{C:inactive}(Currently {C:mult}+#2#{C:inactive} Mult)",
+      }},
       j_cp_ringorou = {name = "Ringorou", text = {
         "Each scored {C:hearts}Heart{} or {C:diamonds}Diamond{}",
         "card gives {C:chips}+#1#{} Chips",

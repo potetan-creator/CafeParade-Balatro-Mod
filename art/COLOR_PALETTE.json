@@ -236,6 +236,19 @@
         "y": 3
       },
       "role": "suit_chips"
+    },
+    {
+      "id": "papernapkin",
+      "display_name_ja": "紙ナプキン",
+      "name_short": "PAPER NAPKIN",
+      "color_hex": "#E3E3E3",
+      "rarity": "Common",
+      "cost": 4,
+      "atlas_pos": {
+        "x": 3,
+        "y": 3
+      },
+      "role": "discard_mult_growth"
     }
   ],
   "inactive_jokers": [
