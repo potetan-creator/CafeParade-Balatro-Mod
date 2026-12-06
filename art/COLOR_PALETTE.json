@@ -249,6 +249,19 @@
         "y": 3
       },
       "role": "discard_mult_growth"
+    },
+    {
+      "id": "thirty_three_four",
+      "display_name_ja": "33-4",
+      "name_short": "33-4",
+      "color_hex": "#77999F",
+      "rarity": "Common",
+      "cost": 4,
+      "atlas_pos": {
+        "x": 4,
+        "y": 3
+      },
+      "role": "rank_chips_mult"
     }
   ],
   "inactive_jokers": [

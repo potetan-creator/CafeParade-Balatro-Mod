@@ -24,7 +24,7 @@ local joker_ids = {
     'kamiya', 'shinonome', 'aslan', 'makio', 'saki', 'satan',
     'cake_set', 'chocolate_spacial', 'plain_cakeroll', 'three_one_five',
     'embossing', 'sunsun', 'goldpeople', 'amehiko', 'sora',
-    'koron', 'moonnight', 'ringorou', 'papernapkin',
+    'koron', 'moonnight', 'ringorou', 'papernapkin', 'thirty_three_four',
 }
 for i, id in ipairs(joker_ids) do
     local def = load('jokers/' .. id .. '.lua')(cp)

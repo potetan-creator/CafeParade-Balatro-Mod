@@ -16,6 +16,8 @@ MOD Creator / Art: Potetan
 
 ### v1.2.0の変更
 
+- 33-4（コモン・$4）を追加。得点する3はチップ+33、得点する4は倍率+4。
+
 - 紙ナプキン（コモン・$4）を追加。1枚だけディスカードするたび、倍率+2。初期倍率は+0。
 
 - 基本価格を調整。アスラン・咲・THREE ONE FIVEは$9、想楽・古論クリスは$5、
@@ -65,7 +67,7 @@ MOD Creator / Art: Potetan
   見た目を切り替えられる形で再実装しています。
 - **特別なチャレンジ6つ＋動作確認用2つ**
   CafeParadeの5人が活躍する、個性に合わせたお題を収録しています。
-- **新ジョーカー19枚**
+- **新ジョーカー20枚**
   - CafeParadeの5人をモチーフとしたジョーカー：5枚
   - レジェンダリージョーカー「サタン」：1枚
   - メンバーを活かすためのサポートジョーカー：3枚
@@ -74,7 +76,7 @@ MOD Creator / Art: Potetan
   - 葛之葉雨彦・北村想楽・古論クリス：各1枚
   - DRAMATIC STARSの楽曲「MOON NIGHTのせいにして」をモチーフとしたジョーカー：1枚
   - アイドルマスター シンデレラガールズの「りんごろう」をモチーフとしたジョーカー：1枚
-  - 紙ナプキン：1枚
+  - 紙ナプキン・33-4：各1枚
 
 ### 制作について
 
@@ -150,6 +152,8 @@ It adds new content inspired by **Café Parade**, an idol unit from
 
 ### Changes in v1.2.0
 
+- Added 33-4 (Common, $4). Scored 3s give +33 Chips. Scored 4s give +4 Mult.
+
 - Added Paper Napkin (Common, $4). Gains +2 Mult per discard of exactly one card. Starts at +0 Mult.
 
 - Updated base prices. Aslan, Saki and THREE ONE FIVE cost $9. Sora and
@@ -200,7 +204,7 @@ It adds new content inspired by **Café Parade**, an idol unit from
   the in-game Customize Deck menu so you can switch between card designs.
 - **6 Special Challenges + 2 Test Challenges**
   Challenges designed to let all five members of Café Parade shine.
-- **19 New Jokers**
+- **20 New Jokers**
   - 5 Jokers inspired by the five members of Café Parade
   - 1 Legendary Joker featuring Satan
   - 3 support Jokers designed to complement the members
@@ -209,7 +213,7 @@ It adds new content inspired by **Café Parade**, an idol unit from
   - Amehiko Kuzunoha, Sora Kitamura and Koron Chris: 1 each
   - 1 Joker inspired by the DRAMATIC STARS song Blame it on the Moon Night
   - 1 Joker inspired by Ringorou from THE IDOLM@STER CINDERELLA GIRLS
-  - 1 Paper Napkin Joker
+  - Paper Napkin and 33-4 (1 each)
 
 ### Development Notes
 

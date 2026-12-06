@@ -23,4 +23,5 @@ return {
     moonnight = {rarity = 2, cost = 6, initial = 1.5, growth = 0.25, clubs = 3},
     ringorou = {rarity = 1, cost = 3, chips = 15},
     papernapkin = {rarity = 1, cost = 4, initial = 0, growth = 2},
+    thirty_three_four = {rarity = 1, cost = 4, chips = 33, mult = 4},
 }

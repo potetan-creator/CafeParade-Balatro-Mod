@@ -13,6 +13,11 @@ return {
       }},
     },
     Joker = {
+      j_cp_thirty_three_four = {name = "33-4", text = {
+        "得点する{C:attention}3{}はチップ{C:chips}+#1#{}",
+        "得点する{C:attention}4{}は倍率{C:mult}+#2#{}",
+        "{C:inactive,s:0.6}な阪関無",
+      }},
       j_cp_papernapkin = {name = "紙ナプキン", text = {
         "{C:attention}1枚だけ{}ディスカードするたび、",
         "倍率{C:mult}+#1#{}",

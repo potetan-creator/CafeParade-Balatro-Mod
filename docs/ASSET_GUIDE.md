@@ -17,7 +17,7 @@ python tools/build_atlas.py --filter lanczos
 
 ## 5列のアトラス
 
-カード数に応じて段数を増やします。現在は19枚・5列×4段で、1xが355×380、2xが710×760。1セルは71×95／142×190です。
+カード数に応じて段数を増やします。現在は20枚・5列×4段で、1xが355×380、2xが710×760。1セルは71×95／142×190です。
 
 |ID|x|y|
 |---|---:|---:|
@@ -40,6 +40,7 @@ python tools/build_atlas.py --filter lanczos
 |moonnight|1|3|
 |ringorou|2|3|
 |papernapkin|3|3|
+|thirty_three_four|4|3|
 
 画像の順序・列数は `art/COLOR_PALETTE.json`、ゲームでの登録は `Cafetro/main.lua` にあります。追加時は両方をそろえ、テストで全座標と全画素を確認します。
 
@@ -74,3 +75,5 @@ python tools/build_atlas.py --filter lanczos
 りんごろうの画像は `art/source/ringorou.png`。アップロードされた `ringorou_joker.png` と同一で、座標 `(2, 3)` に配置します。
 
 紙ナプキンの画像は `art/source/papernapkin.png`。アップロードされた `papernapkin.png` と同一で、座標 `(3, 3)` に配置します。
+
+33-4の正式画像は `art/source/thirty_three_four.png`。アップロードされた `33-4.png` と同一で、座標 `(4, 3)` に配置します。

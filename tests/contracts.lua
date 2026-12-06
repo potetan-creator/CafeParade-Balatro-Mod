@@ -76,7 +76,7 @@ eq(defs.satan.atlas,'jokers','Satan retains the common base atlas')
 eq(defs.satan.pos.x,0); eq(defs.satan.pos.y,1)
 eq(defs.three_one_five.rarity,3); eq(defs.three_one_five.cost,9)
 eq(defs.three_one_five.blueprint_compat,true)
-for i,id in ipairs({'kamiya','shinonome','aslan','makio','saki','satan','cake_set','chocolate_spacial','plain_cakeroll','three_one_five','embossing','sunsun','goldpeople','amehiko','sora','koron','moonnight','ringorou','papernapkin'}) do
+for i,id in ipairs({'kamiya','shinonome','aslan','makio','saki','satan','cake_set','chocolate_spacial','plain_cakeroll','three_one_five','embossing','sunsun','goldpeople','amehiko','sora','koron','moonnight','ringorou','papernapkin','thirty_three_four'}) do
     eq(defs[id].pos.x,(i-1)%5,'registration column')
     eq(defs[id].pos.y,math.floor((i-1)/5),'registration row')
 end
@@ -305,6 +305,54 @@ do
     eq(defs.papernapkin:loc_vars({},restored).vars[2],4)
     eq(calc('papernapkin',restored,{joker_main=true,blueprint=1}).mult,4,'copy gets the earned Mult')
     G.GAME.round=G.GAME.round-1
+end
+
+eq(defs.thirty_three_four.rarity,1); eq(defs.thirty_three_four.cost,4)
+eq(defs.thirty_three_four.blueprint_compat,true)
+do
+    local joker_334=joker('thirty_three_four')
+    local three,four,five=play(3),play(4),play(5)
+    local scoring_hand={three,four,play(3),play(4)}
+    local function score(target,context)
+        context=context or {individual=true,cardarea=G.play,scoring_hand=scoring_hand}
+        context.other_card=target
+        return calc('thirty_three_four',joker_334,context)
+    end
+    eq(score(three).chips,33); eq(score(three).mult,nil)
+    eq(score(four).mult,4); eq(score(four).chips,nil)
+    eq(score(five),nil)
+    local chips,mult=0,0
+    for _,card in ipairs(scoring_hand) do
+        local effect=score(card)
+        chips=chips+(effect.chips or 0)
+        mult=mult+(effect.mult or 0)
+    end
+    eq(chips,66,'two scored 3s in the same hand')
+    eq(mult,8,'two scored 4s in the same hand')
+
+    three.seal,four.seal='Red','Red'
+    eq(score(three,{repetition=true,cardarea=G.play}),nil,'the repetition query does not award chips')
+    three.repetition_trigger,four.repetition_trigger=1,1
+    eq(score(three).chips,33,'the second scoring pass awards chips again')
+    eq(score(four).mult,4,'the second scoring pass awards Mult again')
+    for _,copy in ipairs({'j_blueprint','j_brainstorm'}) do
+        local copy_context={individual=true,cardarea=G.play,blueprint=1,
+            blueprint_card={config={center={key=copy}}}}
+        eq(score(three,copy_context).chips,33,copy)
+        eq(score(four,copy_context).mult,4,copy)
+    end
+
+    eq(score(three,{individual=true,cardarea='unscored'}),nil)
+    eq(score(four,{individual=true,cardarea=G.hand}),nil)
+    local stone=play(3); stone.stone=true
+    eq(score(stone),nil,'a card with no rank does not qualify')
+    three.debuff=true
+    eq(score(three),nil,'a debuffed card does not qualify')
+    local wild=play(3,{'Hearts','Diamonds','Clubs','Spades'},'m_wild')
+    eq(score(wild).chips,33,'a Wild Card retains its rank')
+    wild.rank=4
+    eq(score(wild).mult,4,'a rank change uses the new rank')
+    eq(score(play(40)),nil,'a different modded rank does not qualify')
 end
 
 -- Embossing gives +4 on each scored Enhanced-card hit.
@@ -847,6 +895,10 @@ for _,lang in ipairs({'ja','en-us'}) do
     local ringorou_entry=loc.descriptions.Joker.j_cp_ringorou
     eq(ringorou_entry.name,lang=='ja' and 'りんごろう' or 'Ringorou')
     eq(ringorou_entry.text[2]:find('{C:chips}+#1#{}',1,true)~=nil,true,'Ringorou uses native Chips color')
+    local entry_334=loc.descriptions.Joker.j_cp_thirty_three_four
+    eq(entry_334.name,'33-4')
+    eq(#entry_334.text,3)
+    eq(entry_334.text[3],'{C:inactive,s:0.6}な阪関無','small gray flavor footer')
     eq(moon_text:find(lang=='ja' and '{C:tarot}月{}' or '{C:tarot}The Moon{}',1,true)~=nil,true)
     local satan_text=table.concat(loc.descriptions.Joker.j_cp_satan.text,' ')
     for _,variable in ipairs({3,4}) do
