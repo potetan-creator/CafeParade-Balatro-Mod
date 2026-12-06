@@ -898,7 +898,8 @@ for _,lang in ipairs({'ja','en-us'}) do
     local entry_334=loc.descriptions.Joker.j_cp_thirty_three_four
     eq(entry_334.name,'33-4')
     eq(#entry_334.text,3)
-    eq(entry_334.text[3],'{C:inactive,s:0.6}な阪関無','small gray flavor footer')
+    local footer_334=lang=='ja' and '{C:inactive,s:0.6}な阪関無' or '{C:inactive,s:0.6,f:5}な阪関無'
+    eq(entry_334.text[3],footer_334,'small gray flavor footer with JP glyphs in English')
     eq(moon_text:find(lang=='ja' and '{C:tarot}月{}' or '{C:tarot}The Moon{}',1,true)~=nil,true)
     local satan_text=table.concat(loc.descriptions.Joker.j_cp_satan.text,' ')
     for _,variable in ipairs({3,4}) do

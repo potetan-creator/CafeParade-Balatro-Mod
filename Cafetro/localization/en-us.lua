@@ -15,7 +15,7 @@ return {
       j_cp_thirty_three_four = {name = "33-4", text = {
         "Scored {C:attention}3s{} give {C:chips}+#1#{} Chips",
         "Scored {C:attention}4s{} give {C:mult}+#2#{} Mult",
-        "{C:inactive,s:0.6}な阪関無",
+        "{C:inactive,s:0.6,f:5}な阪関無",
       }},
       j_cp_papernapkin = {name = "Paper Napkin", text = {
         "Gains {C:mult}+#1#{} Mult per discard",
